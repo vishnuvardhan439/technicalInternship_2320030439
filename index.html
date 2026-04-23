@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Login / Register Screen -->
+  <div id="loginScreen" class="login-overlay">
+    <div class="login-box">
+      <div class="auth-logo">🤖</div>
+      <h2>AI To-Do List</h2>
+      <p class="auth-tagline">Smart Task Management with AI</p>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Login</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="formLogin">
+        <input type="text" id="loginUser" placeholder="Username" autocomplete="username" />
+        <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()" />
+        <button class="auth-submit-btn" onclick="doLogin()">Login</button>
+        <p id="loginError" class="error-msg"></p>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="switchTab('register')">Register here</a></p>
+      </div>
+
+      <!-- Register Form -->
+      <div id="formRegister" style="display:none;">
+        <input type="text" id="regName" placeholder="Full Name" autocomplete="name" />
+        <input type="text" id="regUser" placeholder="Username (min 3 chars)" autocomplete="username" />
+        <input type="email" id="regEmail" placeholder="Email address" autocomplete="email" />
+        <input type="password" id="regPass" placeholder="Password (min 6 chars)" autocomplete="new-password" />
+        <input type="password" id="regPassConfirm" placeholder="Confirm Password" autocomplete="new-password" onkeydown="if(event.key==='Enter') doRegister()" />
+        <button class="auth-submit-btn" onclick="doRegister()">Create Account</button>
+        <p id="registerError" class="error-msg"></p>
+        <p id="registerSuccess" class="success-msg"></p>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="switchTab('login')">Login here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="mainApp" style="display:none;">
+
+    <header>
+      <div class="header-inner">
+        <h1>AI To-Do List</h1>
+        <p>Smart Assistant — browser notifications, call option, hidden folder</p>
+        <span class="user-badge" id="userBadge"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <div class="app-body">
+
+      <!-- Left Panel: Tasks -->
+      <div class="left-panel">
+        <h2>My Tasks</h2>
+
+        <div class="task-form">
+          <div class="form-row">
+            <input type="text" id="taskTitle" placeholder="Task title (what to do)" />
+            <input type="datetime-local" id="taskDate" />
+            <input type="text" id="taskNotes" placeholder="Explanation / notes" />
+          </div>
+          <div class="form-row">
+            <select id="callOption">
+              <option value="No Call">No Call</option>
+              <option value="Call">Call</option>
+            </select>
+            <input type="number" id="notifCount" placeholder="No. of notifications (after task)" min="1" max="20" />
+            <input type="number" id="notifGap" placeholder="Gap between notifications (minutes) —" min="1" />
+          </div>
+          <button class="add-btn" onclick="addTask()">Add Task</button>
+        </div>
+
+        <div id="taskList"></div>
+
+        <!-- Hidden Folder -->
+        <div class="hidden-folder-section">
+          <h3>Hidden Folder 🔒</h3>
+          <div class="hidden-folder-controls">
+            <input type="password" id="hiddenFolderPass" placeholder="Enter password to unlock (d" />
+            <button onclick="unlockHiddenFolder()">Unlock</button>
+          </div>
+          <div id="hiddenFolderContent" style="display:none;">
+            <div class="hidden-task-form">
+              <input type="text" id="hiddenTaskTitle" placeholder="Hidden task title" />
+              <input type="datetime-local" id="hiddenTaskDate" />
+              <input type="text" id="hiddenTaskNotes" placeholder="Notes (private)" />
+              <button onclick="addHiddenTask()">Add Hidden Task</button>
+            </div>
+            <div id="hiddenTaskList"></div>
+            <button class="lock-btn" onclick="lockHiddenFolder()">🔒 Lock Folder</button>
+          </div>
+        </div>
+
+        <!-- Test Notification -->
+        <div class="test-notif-area">
+          <button class="test-notif-btn" onclick="testNotification()">Test Notification</button>
+          <span>Make sure you run on <strong>http://localhost</strong> or HTTPS and allow notifications.</span>
+        </div>
+      </div>
+
+      <!-- Right Panel: AI Assistant -->
+      <div class="right-panel">
+        <h2>🤖 AI Assistant</h2>
+        <div id="aiChat" class="ai-chat-box"></div>
+        <div class="ai-input-row">
+          <input type="text" id="aiInput" placeholder="Ask the AI (e.g. 'what are my tasks?')" onkeydown="if(event.key==='Enter') sendAI()" />
+          <button onclick="sendAI()">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Reminder Modal -->
+  <div id="reminderModal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+      <p id="reminderText">⏳ Have you started "Task"?</p>
+      <div class="modal-buttons">
+        <button class="yes-btn" onclick="confirmTask(true)">Yes, I started</button>
+        <button class="no-btn" onclick="confirmTask(false)">No, not yet</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
